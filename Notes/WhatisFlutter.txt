@@ -1,0 +1,13 @@
+What is Flutter?
+
+UI Framework:
+Code packages & utility functions for writing cross-platform app Code
+
+Collection of tool:
+CLI & software that helps with developing, testing & building cross-platform apps
+
+Single code base that translates dart -> machine code
+
+Flutter is a framework that builds interfaces with dart
+
+Dart is made by google and used for Flutter
