@@ -1,12 +1,12 @@
 class QuizQuestion {
-  final String question;
+  const QuizQuestion(this.text, this.answers);
+
+  final String text;
   final List<String> answers;
 
-  const QuizQuestion(this.question, this.answers);
-
-  List<String> getShuffledAnswers() {
-    final shuffled = List.of(answers);
-    shuffled.shuffle();
-    return shuffled;
+  List<String> get shuffledAnswers {
+    final shuffledList = List.of(answers);
+    shuffledList.shuffle();
+    return shuffledList;
   }
 }

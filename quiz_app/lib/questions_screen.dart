@@ -1,58 +1,68 @@
 import 'package:flutter/material.dart';
-import 'package:quiz_app/data/questions.dart';
-import 'package:quiz_app/answer_button.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class QuestionScreen extends StatefulWidget {
-  const QuestionScreen({required this.onSelectAnswer, super.key});
+import 'package:adv_basics/answer_button.dart';
+import 'package:adv_basics/data/questions.dart';
 
-  final void Function(String) onSelectAnswer;
+class QuestionsScreen extends StatefulWidget {
+  const QuestionsScreen({
+    super.key,
+    required this.onSelectAnswer,
+  });
+
+  final void Function(String answer) onSelectAnswer;
 
   @override
-  _QuestionScreenState createState() => _QuestionScreenState();
+  State<QuestionsScreen> createState() {
+    return _QuestionsScreenState();
+  }
 }
 
-class _QuestionScreenState extends State<QuestionScreen> {
+class _QuestionsScreenState extends State<QuestionsScreen> {
   var currentQuestionIndex = 0;
 
-  void incrementQuestion(String selectedAnswer) {
+  void answerQuestion(String selectedAnswer) {
+    widget.onSelectAnswer(selectedAnswer);
+    // currentQuestionIndex = currentQuestionIndex + 1;
+    // currentQuestionIndex += 1;
     setState(() {
-      widget.onSelectAnswer(selectedAnswer);
-      if (currentQuestionIndex < questions.length - 1) {
-        currentQuestionIndex++;
+      currentQuestionIndex++; // increments the value by 1
+      if (currentQuestionIndex >= questions.length) {
+        currentQuestionIndex = 0;
       }
     });
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
+    final currentQuestion = questions[currentQuestionIndex];
+
     return SizedBox(
       width: double.infinity,
-      height: double.infinity,
       child: Container(
-        margin: const EdgeInsets.all(20),
+        margin: const EdgeInsets.all(40),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              questions[currentQuestionIndex].question,
+              currentQuestion.text,
               style: GoogleFonts.lato(
+                color: const Color.fromARGB(255, 201, 153, 251),
                 fontSize: 24,
-                color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 20),
-            ...questions[currentQuestionIndex].getShuffledAnswers().map((
-              answer,
-            ) {
+            const SizedBox(height: 30),
+            ...currentQuestion.shuffledAnswers.map((answer) {
               return AnswerButton(
                 answerText: answer,
-                onTap: () => incrementQuestion(answer),
+                onTap: () {
+                  answerQuestion(answer);
+                },
               );
-            }),
+            }).toList(),
           ],
         ),
       ),
